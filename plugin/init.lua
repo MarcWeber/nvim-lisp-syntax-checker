@@ -20,7 +20,7 @@ local function LispQuickfixCheck()
         -- Clear the quickfix list and CLOSE the quickfix window on success
         vim.fn.setqflist({}, 'r', { title = 'Lisp Syntax Check', items = {} })
         vim.cmd('cclose') -- Close the quickfix window
-        vim.notify(result, vim.log.levels.INFO, { title = "Lisp Syntax" })
+        -- vim.notify(result, vim.log.levels.INFO, { title = "Lisp Syntax" })
     else
         -- Populate the quickfix list with error entries
         -- 'r' replaces the current list
@@ -30,7 +30,7 @@ local function LispQuickfixCheck()
         })
         -- Open the quickfix window and notify the user
         vim.cmd('copen')
-        vim.notify('Lisp syntax check failed. See quickfix list.', vim.log.levels.INFO, { title = "Lisp Syntax" })
+        -- vim.notify('Lisp syntax check failed. See quickfix list.', vim.log.levels.INFO, { title = "Lisp Syntax" })
     end
 end
 
